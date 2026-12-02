@@ -74,17 +74,14 @@ Power BI →  connects to MySQL → 2-page dashboard
 customer-shopping-behavior-analysis/
 │
 ├── README.md
-├── data/
-│   └── customer_shopping_behavior.csv      # raw dataset
-├── python/
-│   └── Customer_Shopping_Behavior.ipynb    # cleaning, charts, load into MySQL
-├── sql/
-│   └── Customer_Behavior_Analysis.sql      # 20 business queries
-├── powerbi/
-│   └── Customer_Behavior_Dashboard.pbix    # 2-page dashboard
-├── docs/
-│   └── Customer_Shopping_Behavior_Project_Documentation.pdf
-└── images/                                 # dashboard screenshots & charts
+├── customer_shopping_behavior.csv          # raw dataset
+├── Customer Shopping Behavior.ipynb        # cleaning, charts, load into MySQL
+├── Customer Behavior_Analysis.sql          # 20 business queries
+├── Customer_behavior_Dashboard.pbix        # 2-page Power BI dashboard
+├── Dashboard.png                           # dashboard page 1
+├── Segments & Discounts.png                # dashboard page 2
+├── Connection (Mysql to Powerbi).png       # Power BI to MySQL connection
+└── images/                                 # 10 Python charts
 ```
 
 ---
@@ -100,9 +97,9 @@ customer-shopping-behavior-analysis/
    ```sql
    CREATE DATABASE IF NOT EXISTS customer_behavior;
    ```
-4. Open `python/Customer_Shopping_Behavior.ipynb` and run it from top to bottom. Enter your own MySQL password when asked (it is never saved in the code). The notebook cleans the data and creates the `customer` table.
-5. Open `sql/Customer_Behavior_Analysis.sql` in MySQL Workbench and run the queries one by one (skip the `create database` line if the database already exists).
-6. Open `powerbi/Customer_Behavior_Dashboard.pbix` in Power BI Desktop. If asked, point the MySQL connection to your server (`localhost:3306`, database `customer_behavior`) and click **Refresh**.
+4. Open `Customer Shopping Behavior.ipynb` and run it from top to bottom. Enter your own MySQL password when asked (it is never saved in the code). The notebook cleans the data and creates the `customer` table.
+5. Open `Customer Behavior_Analysis.sql` in MySQL Workbench and run the queries one by one (skip the `create database` line if the database already exists).
+6. Open `Customer_behavior_Dashboard.pbix` in Power BI Desktop. If asked, point the MySQL connection to your server (`localhost:3306`, database `customer_behavior`) and click **Refresh**.
 
 ---
 
@@ -119,11 +116,11 @@ customer-shopping-behavior-analysis/
 
 | | |
 |---|---|
-| ![Age distribution](images/chart-01-age-distribution.png) | ![Revenue by category](images/chart-02-revenue-by-category.png) |
-| ![Gender share](images/chart-03-gender-share.png) | ![Revenue by age group](images/chart-04-revenue-by-age-group.png) |
-| ![Top 10 products](images/chart-05-top-10-products.png) | ![Rating by category](images/chart-06-rating-by-category.png) |
-| ![Category and season heatmap](images/chart-07-category-season-heatmap.png) | ![Payment methods](images/chart-08-payment-methods.png) |
-| ![Discount vs spend](images/chart-09-discount-vs-spend.png) | ![Revenue by season](images/chart-10-revenue-by-season.png) |
+| ![Age distribution](images/01_age_distribution.png) | ![Revenue by category](images/02_revenue_by_category.png) |
+| ![Gender share](images/03_gender_share.png) | ![Revenue by age group](images/04_revenue_by_age_group.png) |
+| ![Top 10 products](images/05_top10_products.png) | ![Rating by category](images/06_rating_by_category.png) |
+| ![Category and season heatmap](images/07_category_season_heatmap.png) | ![Payment methods](images/08_payment_methods.png) |
+| ![Discount vs spend](images/09_discount_vs_spend.png) | ![Revenue by season](images/10_revenue_by_season.png) |
 
 ---
 
@@ -194,11 +191,11 @@ ORDER BY number_of_customers DESC;
 
 The dashboard connects **directly to the MySQL database** (`localhost:3306`, database `customer_behavior`).
 
-![MySQL to Power BI connection](images/mysql-powerbi-connection.png)
+![MySQL to Power BI connection](Connection%20%28Mysql%20to%20Powerbi%29.png)
 
 ### Page 1 – Overview
 
-![Overview page](images/dashboard-overview.png)
+![Overview page](Dashboard.png)
 
 - **KPI cards:** Total Customers (3,900), Total Revenue (233,081), Avg Purchase Amount ($59.76), Avg Review Rating (3.75)
 - **Charts:** customers by subscription status, revenue by gender, revenue by category, revenue by age group, top 10 products
@@ -206,7 +203,7 @@ The dashboard connects **directly to the MySQL database** (`localhost:3306`, dat
 
 ### Page 2 – Customer Segments & Discounts
 
-![Segments and discounts page](images/dashboard-segments-discounts.png)
+![Segments and discounts page](Segments%20%26%20Discounts.png)
 
 - **KPI cards:** Loyal Customers (2,339), Loyal Revenue % (59.91%), Discount Orders % (43%), Avg Spend With Discount ($59.28)
 - **Charts:** customers by segment, revenue by segment, discount vs no-discount spend, discount use and subscribers in each segment
@@ -259,12 +256,6 @@ The dashboard connects **directly to the MySQL database** (`localhost:3306`, dat
 - Publish the dashboard to **Power BI Service**
 - Add **RFM analysis** for more detailed customer segments
 - Add indexes and check query performance
-
----
-
-## 📄 Documentation
-
-A full project write-up is in [`docs/Customer_Shopping_Behavior_Project_Documentation.pdf`](docs/Customer_Shopping_Behavior_Project_Documentation.pdf).
 
 ---
 
