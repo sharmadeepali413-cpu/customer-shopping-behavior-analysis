@@ -2,8 +2,6 @@
 
 A complete **end-to-end data analytics project** built with **Python, MySQL and Power BI**. It covers data cleaning and exploration in Python, data loading into MySQL, **20 real-world SQL business questions** on revenue, customers, discounts and products, and a **two-page Power BI dashboard** connected directly to the MySQL database.
 
-![Dashboard overview](Dashboard.png)
-
 ---
 
 ## 📌 Project Overview
